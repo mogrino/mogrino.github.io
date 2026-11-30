@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="MOGRINO 모바일 게임 견습병의 개인정보처리방침 및 게임 데이터 삭제 요청 안내입니다.">
+  <meta name="description" content="MOGRINO · 견습병 / Apprentice Soldier · Privacy Policy and Game Data Deletion">
   <title>견습병 개인정보처리방침 | MOGRINO</title>
   <style>
     :root{color-scheme:dark;--bg:#090f1c;--panel:#111d32;--panel2:#172840;--line:#2b3b54;--text:#f3f5fa;--muted:#acbdd7;--accent:#f1b95e;--link:#a8ccff}
@@ -34,18 +34,43 @@
     footer{border-top:1px solid #25344d;color:#94a8c7;text-align:center;padding:30px 16px 45px;font-size:.86rem}
     @media(max-width:600px){main{margin-top:34px}.topinner{min-height:65px}.brand{font-size:1.16rem}.box{margin-top:18px}.detail{grid-template-columns:1fr;gap:3px}.detail dd{margin-bottom:12px}}
     @media print{body{background:white;color:#171717}.topbar,.jump,footer{display:none}.box{box-shadow:none;border:1px solid #aaa}h3,.date{color:#503b14}main{width:100%;margin:0}}
+  
+    .language{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-left:auto}
+    .language a{border:1px solid var(--line);border-radius:9px;padding:6px 12px;text-decoration:none;color:var(--text);font-size:.9rem;white-space:nowrap}
+    .language a[aria-current="true"]{border-color:var(--accent);color:var(--accent);background:var(--panel2);font-weight:700}
+    html[data-ui-lang="ko"] .localized[lang="en"],html[data-ui-lang="en"] .localized[lang="ko"]{display:none}
+    .localized[lang="en"]{word-break:normal;overflow-wrap:anywhere}
+    .localized[lang="en"] .detail{grid-template-columns:minmax(155px,200px) 1fr}
+    .localized[lang="en"] h1{letter-spacing:-.025em}
+    #privacy,#data-deletion,#contact{scroll-margin-top:20px}
+    @media(max-width:600px){.topinner{flex-wrap:wrap;gap:8px;padding:12px 0}.language a{padding:5px 9px}.localized[lang="en"] .detail{grid-template-columns:1fr}.back{font-size:.85rem}}
+    @media print{.language{display:none}}
   </style>
+  <script>
+    (function(){
+      var params=new URLSearchParams(location.search);
+      var explicit=params.get('lang');
+      var lang=(explicit==='ko'||explicit==='en')?explicit:((navigator.language||'ko').toLowerCase().split('-')[0]==='ko'?'ko':'en');
+      document.documentElement.dataset.uiLang=lang;
+      document.documentElement.lang=lang;
+    })();
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topinner">
-      <a class="brand" href="https://mogrino.github.io/" aria-label="MOGRINO 홈페이지">MOGRINO</a>
-      <a class="back" href="https://mogrino.github.io/">← 공식 홈페이지</a>
-    </div>
-  </header>
-
-  <main>
-    <p class="eyebrow">MOGRINO · APPRENTICE SOLDIER</p>
+<header class="topbar">
+  <div class="topinner">
+    <a class="brand" href="https://mogrino.github.io/" aria-label="MOGRINO">MOGRINO</a>
+    <nav class="language" aria-label="Language / 언어">
+      <a href="?lang=ko" data-language="ko" lang="ko">한국어</a>
+      <a href="?lang=en" data-language="en" lang="en">English</a>
+    </nav>
+    <div class="localized" lang="ko"><a class="back" href="https://mogrino.github.io/">← 공식 홈페이지</a></div>
+    <div class="localized" lang="en"><a class="back" href="https://mogrino.github.io/">← Official website</a></div>
+  </div>
+</header>
+<main>
+<div class="localized" lang="ko">
+<p class="eyebrow">MOGRINO · APPRENTICE SOLDIER</p>
     <h1>견습병 개인정보처리방침</h1>
     <p class="subtitle">모바일 게임 「견습병」의 개인정보 처리 및 게임 데이터 삭제에 관한 안내입니다.</p>
     <nav class="jump" aria-label="페이지 목차">
@@ -53,9 +78,20 @@
       <a href="#data-deletion">게임 데이터 삭제 요청 안내</a>
       <a href="#contact">개발자 문의처</a>
     </nav>
-
-    <article class="box" id="privacy">
-      <h2>견습병 개인정보처리방침</h2>
+</div>
+<div class="localized" lang="en">
+<p class="eyebrow">MOGRINO · APPRENTICE SOLDIER</p>
+<h1>Apprentice Soldier Privacy Policy</h1>
+<p class="subtitle">Information about personal data processing and game data deletion for the mobile game Apprentice Soldier.</p>
+<nav class="jump" aria-label="Page contents">
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#data-deletion">Game Data Deletion Requests</a>
+  <a href="#contact">Developer Contact</a>
+</nav>
+</div>
+<article class="box" id="privacy">
+<div class="localized" lang="ko">
+<h2>견습병 개인정보처리방침</h2>
       <p class="date">최초 시행일: 2026년 11월 2일<br>개정일: 2026년 11월 24일</p>
       <p>이번 개정에서 추가된 게임 이용 통계 관련 내용은 게임 v1.0.23부터 적용됩니다.</p>
       <p>MOGRINO(이하 '개발자')는 모바일 게임 「견습병」(이하 '게임')을 이용하는 사용자의 개인정보를 중요하게 생각하며, 관련 법령과 Google Play 정책을 준수하기 위해 노력합니다.</p>
@@ -175,17 +211,153 @@
       <p>변경 내용은 본 페이지를 통해 안내합니다.</p>
 
       <h3>9. 개발자 및 문의처</h3>
-      <dl class="detail" id="contact">
-        <dt>게임 이름</dt><dd>견습병</dd>
+</div>
+<div class="localized" lang="en">
+<h2>Apprentice Soldier Privacy Policy</h2>
+<p class="date">Original effective date: November 2, 2026<br>Revision date: November 24, 2026</p>
+<p>The game usage analytics provisions added in this revision apply from game version 1.0.23 onward.</p>
+<p>MOGRINO (the “Developer”) values the privacy of users of the mobile game Apprentice Soldier (the “Game”) and strives to comply with applicable laws and Google Play policies.</p>
+<p>This Privacy Policy explains the types of information that may be processed when using the Game, the purposes of processing, third-party services, and users’ rights.</p>
+
+<h3>1. Information Processed</h3>
+<p>The following information may be processed during use of the Game.</p>
+<h4>① Game Progress Information</h4>
+<ul>
+  <li>Character level and experience points</li>
+  <li>In-game currency, items, and equipment</li>
+  <li>Quest and achievement progress</li>
+  <li>Other game settings and saved data</li>
+</ul>
+<p>This information is used to save and restore game progress.</p>
+
+<h4>② Google Play Games Information</h4>
+<p>If a user signs in with Google Play Games, the following information may be processed:</p>
+<ul>
+  <li>Google Play Games player identification information</li>
+  <li>Game profile information</li>
+  <li>Achievement and leaderboard information</li>
+  <li>Game progress data when cloud saving is used</li>
+</ul>
+<p>Google account authentication and related services are provided by Google.</p>
+
+<h4>③ Advertising Information</h4>
+<p>The Game may include the Google AdMob advertising service.</p>
+<p>When advertising services are enabled, the Google Mobile Ads SDK may process information such as:</p>
+<ul>
+  <li>IP addresses</li>
+  <li>Advertising identifiers and device- or account-related identifiers</li>
+  <li>Ad impressions and interactions</li>
+  <li>App launches and usage information</li>
+  <li>Error and performance diagnostics</li>
+</ul>
+<p>This information may be used to serve ads, analyze advertising performance, protect services, and prevent misuse or fraud.</p>
+
+<h4>④ Diagnostic Information</h4>
+<p>If Unity diagnostic features are enabled, information about app errors, runtime status, performance, and the device environment may be processed.</p>
+
+<h4>⑤ Game Usage Analytics (Google Analytics for Firebase)</h4>
+<p>From game version 1.0.23 onward, the Developer uses Google Analytics for Firebase (“Firebase Analytics”) to understand how the Game is used and improve its services and content. Game usage analytics collection is disabled by default and is enabled when the user consents in the in-game notice.</p>
+<p>With consent, the following information may be processed depending on SDK features and device settings:</p>
+<ul>
+  <li>First app launches, subsequent launches and updates, screen views, usage sessions, and usage duration</li>
+  <li>App version, operating system version, device model, language, and other environment information</li>
+  <li>App instance identifiers (installation-level identifiers) and available Android advertising identifiers</li>
+  <li>Approximate location, such as country, region, or city, inferred from the IP address</li>
+  <li>Product identifiers, product names, prices, currencies, and purchase-related events when in-app purchases occur</li>
+  <li>Other app usage and ad interaction events automatically recorded by the SDK, where applicable</li>
+</ul>
+<p>Location information is approximate and used for statistical analysis. The Game does not separately request precise GPS location for Firebase Analytics.</p>
+<p>Your analytics consent choice is stored on your device. Declining consent does not adversely affect access to the Game or ordinary gameplay. You can change or withdraw consent at any time in the in-game settings.</p>
+
+<h4>⑥ In-App Purchase Information</h4>
+<p>Google Play Billing is used when purchasing in-app products such as the permanent rewarded ad skip. Product identifiers, purchase status, and information necessary to verify purchases may be processed to complete purchases and verify or restore purchase entitlements. Payment method details are handled by Google Play Billing.</p>
+
+<h3>2. Purposes of Processing</h3>
+<p>Relevant information is processed for the following purposes:</p>
+<ul>
+  <li>Saving and restoring game progress</li>
+  <li>Providing Google Play Games features</li>
+  <li>Serving ads and processing ad rewards</li>
+  <li>Processing in-app purchases and verifying or restoring purchase entitlements</li>
+  <li>Analyzing game usage statistics, such as user counts, usage duration, return rates, and usage by app version, and improving services</li>
+  <li>Analyzing game errors and improving stability</li>
+  <li>Preventing misuse and protecting services</li>
+  <li>Responding to user inquiries</li>
+</ul>
+
+<h3>3. Third-Party Services</h3>
+<p>The Game may use the following external services:</p>
+<h4>Google Play Games Services</h4>
+<p>Provides game sign-in, achievements, leaderboards, and related save features.</p>
+<h4>Google AdMob</h4>
+<p>Provides advertising and processes advertising-related data.</p>
+<h4>Google Play Billing</h4>
+<p>Processes in-app purchases and verifies or restores purchase entitlements.</p>
+<h4>Google Analytics for Firebase (Google)</h4>
+<p>Provides app usage analytics collection and analysis based on user consent. Analytics data is transmitted to Google’s servers over encrypted connections for processing. During service operation, it may be processed or stored on servers located outside the Republic of Korea.</p>
+<p>For more information about Google’s data processing, see the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy?hl=en">Privacy and Security in Firebase</a>, and <a href="https://support.google.com/analytics/answer/11582702?hl=en">Firebase Analytics Data Collection Information</a>.</p>
+<h4>Unity</h4>
+<p>Provides the game engine and operates any enabled diagnostic services.</p>
+<p>Each service provider may process information in accordance with its own privacy policy and applicable policies.</p>
+
+<h3>4. Data Retention and Deletion</h3>
+<p>Game progress information may be stored on the user’s device.</p>
+<p>Uninstalling the app or clearing its app data may delete locally stored game progress information.</p>
+<p>Information stored in cloud services may not be removed simply by uninstalling the app. The applicable service provider’s retention and deletion policies may apply.</p>
+<p>Firebase Analytics user-level and event-level data is managed according to the retention period configured in the Google Analytics property. In standard Google Analytics, this period can be set to 2 or 14 months. Aggregated statistics may be subject to different retention arrangements. See <a href="https://support.google.com/analytics/answer/7667196?hl=en">Google Analytics Data Retention</a> for details.</p>
+<p>Withdrawing analytics consent or uninstalling the app does not automatically delete analytics data already transmitted to the server.</p>
+<p>To request deletion of data managed by the Developer, contact the Developer using the details below. The Developer will review the request and delete data within its control or provide guidance on the applicable procedure.</p>
+
+<h3>5. Information Security</h3>
+<p>The Developer uses security features supported by service providers and appropriate administrative measures to protect personal information.</p>
+<p>Data communications with external services are subject to each provider’s security policies.</p>
+<p>However, due to the nature of the internet and electronic storage, not all security risks can be completely eliminated.</p>
+
+<h3>6. User Choices and Rights</h3>
+<p>Users can make certain choices concerning information processing through their device or Google account settings.</p>
+<p>Google Play Games accounts and related information can be managed using Google’s account and data management features.</p>
+<p>Requests to access, correct, or delete personal information managed by the Developer can be submitted using the contact details below.</p>
+
+<h4>Consent to Game Usage Analytics and Withdrawal</h4>
+<p>You can accept or decline analytics collection in the analytics notice. After your initial choice, you can change your settings at any time using the following path:</p>
+<div class="callout">In-game Settings → Game Usage Analytics → Accept or Decline</div>
+<p>Selecting “Decline” disables subsequent game usage analytics collection through Firebase Analytics. Selecting “Accept” again resumes collection. The close (X) button closes the settings window without changing your existing choice.</p>
+<p>Game usage analytics settings are separate from advertising privacy settings. Where available, advertising choices can be changed under “Privacy &amp; Ad Settings” in the in-game settings. Even if you decline analytics collection, information necessary for other features, such as game saving, purchases, Google Play Games, and advertising, may still be processed in accordance with each service’s settings and policies.</p>
+
+<h3>7. Children’s Privacy</h3>
+<p>Apprentice Soldier is not primarily intended for children under the age of 13.</p>
+<p>The Developer takes necessary measures to protect children’s privacy in accordance with applicable laws and platform policies.</p>
+
+<h3>8. Changes to This Privacy Policy</h3>
+<p>This Privacy Policy may be revised if game features, data processing practices, or applicable laws change.</p>
+<p>Changes will be announced on this page.</p>
+
+<h3>9. Developer and Contact Information</h3>
+</div>
+<div id="contact">
+<div class="localized" lang="ko">
+<dl class="detail">
+<dt>게임 이름</dt><dd>견습병</dd>
         <dt>개발자</dt><dd>MOGRINO</dd>
         <dt>개인정보 관련 문의</dt><dd><a href="mailto:mogeulino@gmail.com">mogeulino@gmail.com</a></dd>
         <dt>최초 시행일</dt><dd>2026년 11월 2일</dd>
         <dt>개정일</dt><dd>2026년 11월 24일</dd>
-      </dl>
-    </article>
-
-    <article class="box" id="data-deletion">
-      <h2>견습병 데이터 삭제 요청 안내</h2>
+</dl>
+</div>
+<div class="localized" lang="en">
+<dl class="detail">
+<dt>Game name</dt><dd>Apprentice Soldier</dd>
+<dt>Developer</dt><dd>MOGRINO</dd>
+<dt>Privacy inquiries</dt><dd><a href="mailto:mogeulino@gmail.com">mogeulino@gmail.com</a></dd>
+<dt>Original effective date</dt><dd>November 2, 2026</dd>
+<dt>Revision date</dt><dd>November 24, 2026</dd>
+</dl>
+</div>
+</div>
+</article>
+<article class="box" id="data-deletion">
+<div class="localized" lang="ko">
+<h2>견습병 데이터 삭제 요청 안내</h2>
       <p>개발자 MOGRINO는 모바일 게임 「견습병」 이용자가 게임 관련 데이터의 삭제를 요청할 수 있도록 다음 방법을 안내합니다.</p>
 
       <h3>1. 기기에 저장된 게임 데이터 삭제</h3>
@@ -215,8 +387,71 @@
       <p>Firebase Analytics의 추가 수집을 중단하려면 게임 내 설정에서 이용 통계 수집에 대한 동의를 철회할 수 있습니다. 이미 수집된 통계 데이터의 삭제를 원하는 경우 위 문의처로 요청해 주세요. 개발자는 해당 데이터를 식별할 수 있는지 및 삭제 가능 범위를 확인하고 처리 방법을 안내합니다. 통계 수집 중단만으로 과거 데이터가 삭제되지는 않습니다.</p>
       <p>개발자가 삭제 요청 과정에서 수신한 문의 정보는 요청 처리에 필요한 기간 동안 보관하며, 처리가 완료되면 법령에 따른 보존 의무가 있는 경우를 제외하고 삭제합니다.</p>
       <p>게임 데이터의 삭제는 복구할 수 없는 결과를 초래할 수 있으므로 신중하게 진행해 주세요.</p>
-    </article>
-  </main>
-  <footer>© 2026 MOGRINO · <a href="https://mogrino.github.io/">공식 홈페이지</a></footer>
+</div>
+<div class="localized" lang="en">
+<h2>Apprentice Soldier Game Data Deletion Requests</h2>
+<p>MOGRINO, the Developer of the mobile game Apprentice Soldier, provides the following methods for users to request deletion of game-related data.</p>
+
+<h3>1. Deleting Game Data Stored on Your Device</h3>
+<p>You can delete game data through your Android device settings using the following path:</p>
+<div class="callout">Settings → Apps → Apprentice Soldier → Storage → Clear data</div>
+<p>This action may delete game data stored on your device, including character levels, items, in-game currency, and quest progress.</p>
+<p>However, cloud data stored in Google Play Games must be deleted separately.</p>
+
+<h3>2. Deleting Google Play Games Data</h3>
+<p>Data associated with Apprentice Soldier stored in Google Play Games can be managed using Google’s per-game data deletion feature.</p>
+<div class="callout">Google Play Store → Profile → Settings → General → Play Games Profile → Privacy and settings → Your data → Delete profile &amp; game data → Delete individual game data</div>
+<p>Select Apprentice Soldier from the list to delete its data.</p>
+<p>This process may delete cloud saves, achievements, and game progress information.</p>
+
+<h3>3. Requesting Data Deletion from the Developer</h3>
+<p>To request deletion of game-related data managed by the Developer, please contact the following email address:</p>
+<p>Contact email: <a href="mailto:mogeulino@gmail.com?subject=Apprentice%20Soldier%20Data%20Deletion%20Request">mogeulino@gmail.com</a></p>
+<p>Email subject: Apprentice Soldier Data Deletion Request</p>
+<p>Describe the type of data you want deleted and provide relevant details. If necessary to verify your request, the Developer may ask for additional information, such as your Google Play Games player name.</p>
+<p>Do not provide your Google account password.</p>
+<p>After reviewing your request, the Developer will explain whether the data under its direct control can be deleted and inform you of the outcome.</p>
+
+<h3>4. Data Deleted and Retained</h3>
+<p>Game progress information stored on the device is removed from that device when the user clears the app data.</p>
+<p>Data stored in Google Play Games is handled in accordance with Google’s deletion features and related policies.</p>
+<p>Data managed by external service providers, including Google AdMob, Google Play Billing, and Firebase Analytics, is subject to their respective privacy and retention policies.</p>
+<p>To stop further Firebase Analytics collection, you can withdraw your consent in the in-game settings. To request deletion of previously collected analytics data, contact the Developer using the details above. The Developer will assess whether the data can be identified, determine the scope of possible deletion, and explain the applicable procedure. Stopping analytics collection alone does not delete previously collected data.</p>
+<p>Inquiry information received by the Developer during the deletion request process is retained for as long as necessary to process the request. Once processing is complete, it is deleted unless retention is required by law.</p>
+<p>Deleting game data may have irreversible consequences. Please proceed carefully.</p>
+</div>
+</article>
+</main>
+<footer>© 2026 MOGRINO · <span class="localized" lang="ko"><a href="https://mogrino.github.io/">공식 홈페이지</a></span><span class="localized" lang="en"><a href="https://mogrino.github.io/">Official website</a></span></footer>
+<script>
+  (function(){
+    var root=document.documentElement;
+    var choices=document.querySelectorAll('[data-language]');
+    function refresh(){
+      var lang=root.dataset.uiLang;
+      document.title=lang==='ko'?'견습병 개인정보처리방침 | MOGRINO':'Apprentice Soldier Privacy Policy | MOGRINO';
+      choices.forEach(function(a){
+        var url=new URL(location.href);
+        url.searchParams.set('lang',a.dataset.language);
+        a.href=url.href;
+        if(a.dataset.language===lang){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}
+      });
+    }
+    refresh();
+    window.addEventListener('hashchange',refresh);
+    choices.forEach(function(a){a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      root.dataset.uiLang=a.dataset.language;
+      root.lang=a.dataset.language;
+      var url=new URL(location.href);url.searchParams.set('lang',a.dataset.language);
+      history.replaceState(null,'',url.href);
+      refresh();
+      var target=location.hash&&document.getElementById(location.hash.slice(1));
+      if(target){target.scrollIntoView({behavior:'instant'});}else{window.scrollTo({top:0,behavior:'instant'});}
+    });});
+    if(location.hash){window.addEventListener('load',function(){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView({behavior:'instant'});});}
+  })();
+</script>
 </body>
 </html>

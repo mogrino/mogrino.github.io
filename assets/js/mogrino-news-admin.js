@@ -195,12 +195,6 @@ form.addEventListener('submit', async e => {
   if (!payload.excerpt) payload.excerpt = payload.body.replace(/\s+/g, ' ').slice(0, 140);
   if (!CATEGORIES[payload.category]) payload.category = 'NOTICE';
   if (!['draft', 'published'].includes(payload.status)) payload.status = 'draft';
-  const previous = posts.find(p => p.id === editingId);
-  if (payload.status === 'published' && payload.releaseVersion &&
-      (previous?.status !== 'published' || previous?.releaseVersion !== payload.releaseVersion ||
-       previous?.category !== 'UPDATE')) {
-    if (!window.confirm(`게임 v${payload.releaseVersion}을 정식 버전 목록에 등록하고 공지를 공개할까요?\nGoogle Play에서 실제 배포된 버전인지 확인해 주세요.`)) return;
-  }
   setBusy(true);
   showMessage(info, '저장 중입니다…');
   try {

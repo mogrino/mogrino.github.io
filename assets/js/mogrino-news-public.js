@@ -28,20 +28,24 @@ async function start() {
   } else if (isHome && posts.length) {
     // 기존 메인의 '새로운 소식을 준비하고 있습니다' 안내 카드를 우선 교체합니다.
     // 그 카드가 없는 다른 버전의 홈페이지라면 최신 공지 패널을 추가합니다.
-    // 고정(중요) 공지가 있으면 최신 2개(고정 1개면 1개), 없으면 최신 공지 1개를 표시합니다.
-    const pinned = posts.filter(p => p.pinned).slice(0, 2);
+    // 고정(중요) 공지가 있으면 최대 3개(3개 미만이면 있는 만큼), 없으면 최신 공지 1개를 표시합니다.
+    const pinned = posts.filter(p => p.pinned).slice(0, 3);
     const homePosts = pinned.length ? pinned : [posts[0]];
-    // 첫 카드를 채우기 전에 원본 카드를 복제해 둡니다(두 번째 공지용, 같은 모양 유지).
+    // 첫 카드를 채우기 전에 원본 카드를 복제해 둡니다(추가 공지용, 같은 모양 유지).
     const templateCard = homePosts.length > 1 ? findHomeNewsCard(main) : null;
-    const secondCard = templateCard ? templateCard.cloneNode(true) : null;
+    const extraCards = templateCard ? homePosts.slice(1).map(() => templateCard.cloneNode(true)) : [];
     if (updateHomeNewsCard(main, homePosts[0])) {
-      if (secondCard && templateCard) {
+      if (templateCard) {
         // 카드 목록 컨테이너에는 간격이 없어, 기존 소식 목록(.news-feed)의 간격 값을 그대로 씁니다.
         const feed = templateCard.closest('.news-feed');
         const gap = feed ? getComputedStyle(feed).rowGap : '';
-        if (gap && gap !== 'normal') secondCard.style.marginTop = gap;
-        templateCard.after(secondCard);
-        updateHomeNewsCard(secondCard, homePosts[1]);
+        let prev = templateCard;
+        extraCards.forEach((card, i) => {
+          if (gap && gap !== 'normal') card.style.marginTop = gap;
+          prev.after(card);
+          updateHomeNewsCard(card, homePosts[i + 1]);
+          prev = card;
+        });
       }
     } else {
       main.prepend(renderHome(posts.slice(0, 3)));

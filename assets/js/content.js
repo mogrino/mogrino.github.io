@@ -121,7 +121,7 @@ window.MOGRINO_CONTENT = {
   config.onload = function () {
     var board = document.createElement('script');
     board.type = 'module';
-    board.src = '/assets/js/mogrino-news-public.js?v=20261123-5';
+    board.src = '/assets/js/mogrino-news-public.js?v=20261229-1';
     board.setAttribute('data-mogrino-news-board', '');
     board.onerror = function () {
       console.error('[MOGRINO] Firebase 공개 게시판 스크립트를 불러오지 못했습니다.');
